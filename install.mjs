@@ -39,7 +39,7 @@ function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const source = path.join(dir, entry.name);
     const name = path.relative(kit, source).split(path.sep).join("/");
-    if (name === "install.mjs" || name === ".git") continue;
+    if (["install.mjs", "README.md", ".git"].includes(name)) continue;
     if (entry.isDirectory()) {
       walk(source);
       continue;
